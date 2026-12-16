@@ -1,0 +1,31 @@
+@model ParkPay.LotSite
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停车缴费 · ParkPay</title><link rel="stylesheet" href="/Content/pay.css">
+</head><body>
+<main data-card="@(Model==null||Model.CardEnabled?1:0)" data-monthly="@(Model==null||Model.MonthlyEnabled?1:0)">
+<header><b>P</b> 智慧停车 <small>本机预览</small></header>
+<div class="hero">
+<h1>@(Model==null?"广州 · 示例停车场":Model.City+" · "+Model.DisplayName)</h1><p>临时停车缴费与月卡续费</p>
+<svg viewBox="0 0 380 118" aria-hidden="true">
+<path fill="#c3deff" d="M0 95V47h35v18h12V33h18v-8h19v8h14v62H0M260 95V45h20V18h7v27h17v17h12V34h32v41h32v20"/>
+<path stroke="#80aeed" stroke-width="2" d="M0 95H380M24 105h89m137 0h46"/>
+<g transform="translate(46 32)"><path stroke="#2858a6" stroke-width="4" d="M17 25v38"/><rect width="34" height="34" rx="8" fill="#2369df"/><path fill="none" stroke="#fff" stroke-width="4" d="M13 27V9h6a6 6 0 010 12h-6"/></g>
+<ellipse cx="208" cy="95" rx="101" ry="7" fill="#87b5ee"/>
+<path fill="#fff" stroke="#3165ac" stroke-width="2" d="M113 84l4-23 25-8 29-29q8-6 62-3 12 0 42 32l25 9 7 22q0 6-9 6H120z"/>
+<path fill="#3061ab" d="M155 51l21-23h28v23zm55 0V28h20q8 0 31 23z"/>
+<path stroke="#9fc8fa" stroke-width="3" d="M207 55v29m10-23h12m-43 0h12"/>
+<path stroke="#ff9955" stroke-width="6" d="M118 66h12"/><path stroke="#70b9ff" stroke-width="6" d="M281 66h19"/>
+<g fill="#dae9ff" stroke="#173966" stroke-width="9"><circle cx="153" cy="85" r="13"/><circle cx="266" cy="85" r="13"/></g>
+</svg></div>
+<section>
+<nav><button type="button" data-mode="0">车牌缴费</button><button type="button" data-mode="1">卡号缴费</button><button type="button" data-mode="2">月卡续费</button></nav>
+<form><label for="number">车牌号码</label>
+<input id="number" required autocomplete="off" spellcheck="false">
+<div id="months" hidden><label for="term">续费时长</label><select id="term"></select></div>
+<button class="primary">查询停车费</button></form>
+<div id="result" hidden aria-live="polite"><div id="summary"></div><strong></strong><p>示例金额，不会产生订单或扣款</p><button id="back" class="primary">返回修改</button></div>
+</section>
+<footer>@if(Model!=null&&!string.IsNullOrEmpty(Model.ServicePhone)){<text>客服电话 @Model.ServicePhone · </text>}仅供体验 · 未连接真实计费和支付服务</footer>
+</main><script src="/Content/pay.js"></script></body></html>

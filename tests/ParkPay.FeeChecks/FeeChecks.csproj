@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!-- 离线核对：旧版计费、月卡试算、诺诺传输、按域名识别车场、参数加密。不部署，不参与解决方案默认构建。 -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5586470A-B3F7-4518-97C3-13B93FC9609D}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>FeeChecks</RootNamespace>
+    <AssemblyName>FeeChecks</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="NuonuoSDK">
+      <HintPath>$(ParkRoot)lib\NuonuoSDK.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Checks.cs" />
+    <!-- 由 ExtractFees.ps1 从旧部署生成，不入库。 -->
+    <Compile Include="obj\Reference\*.cs" />
+    <Compile Include="..\..\ParkPay\Services\Monthly.cs" Link="Shared\Monthly.cs" />
+    <Compile Include="..\..\ParkPay\Services\Invoices.cs" Link="Shared\Invoices.cs" />
+    <Compile Include="..\..\ParkPay\Services\LotDirectory.cs" Link="Shared\LotDirectory.cs" />
+    <Compile Include="..\..\Shared\SecretBox.cs" Link="Shared\SecretBox.cs" />
+    <None Include="ExtractFees.ps1" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="RequireReference" BeforeTargets="BeforeBuild" Condition="!Exists('obj\Reference\Dong.cs')">
+    <Error Text="缺少旧版计费对照源码。请先运行 tests/ParkPay.FeeChecks/ExtractFees.ps1（需要旧部署目录）。" />
+  </Target>
+</Project>

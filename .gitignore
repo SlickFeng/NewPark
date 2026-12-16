@@ -1,0 +1,18 @@
+# 构建产物
+bin/
+obj/
+*.user
+*.local.config
+.vs/
+
+# 前端
+ParkPay.Admin.Web/node_modules/
+ParkPay.Admin.Web/dist/
+.env.local
+
+# 本机凭据与旧部署资料不得入库
+Database/Generated/
+*/connectionStrings.config
+preview-login.txt
+旧部署/
+.env.*.local

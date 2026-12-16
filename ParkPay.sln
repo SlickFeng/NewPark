@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.36217.24
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{EE1305DA-B4CD-4DC4-86E4-40339B9D5202}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{366C4379-5310-4B26-85EA-01BE656AD80A}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		AGENTS.md = AGENTS.md
+		BUSINESS_RULES.md = BUSINESS_RULES.md
+		CLAUDE.md = CLAUDE.md
+		Directory.Build.props = Directory.Build.props
+		README.md = README.md
+		Start-Preview.ps1 = Start-Preview.ps1
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ParkPay", "ParkPay\ParkPay.csproj", "{5FC483C9-5144-4075-BC17-81D3A25DA8EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ParkPay.Admin.Api", "ParkPay.Admin.Api\ParkPay.Admin.Api.csproj", "{EF0F0F09-6135-4DEF-941E-5E14BA6236DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeeChecks", "tests\ParkPay.FeeChecks\FeeChecks.csproj", "{5586470A-B3F7-4518-97C3-13B93FC9609D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{6B1F3C2A-8D4E-4F5A-9C21-3E7D5A0B4C11}"
+	ProjectSection(SolutionItems) = preProject
+		Database\README.md = Database\README.md
+		Database\SqlServer\README.md = Database\SqlServer\README.md
+		Database\SqlServer\001-schema.sql = Database\SqlServer\001-schema.sql
+		Database\SqlServer\003-winplus20.sql = Database\SqlServer\003-winplus20.sql
+		Database\SqlServer\004-disable-winplus.sql = Database\SqlServer\004-disable-winplus.sql
+		Database\SqlServer\005-legacy-sync.sql = Database\SqlServer\005-legacy-sync.sql
+		Database\SqlServer\006-lot-params.sql = Database\SqlServer\006-lot-params.sql
+		Database\SqlServer\007-fuiou-channel.sql = Database\SqlServer\007-fuiou-channel.sql
+		Database\SqlServer\008-legacy-orders.sql = Database\SqlServer\008-legacy-orders.sql
+		Database\SqlServer\009-legacy-sync-log.sql = Database\SqlServer\009-legacy-sync-log.sql
+		Database\SqlServer\Export-MySqlData.ps1 = Database\SqlServer\Export-MySqlData.ps1
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5FC483C9-5144-4075-BC17-81D3A25DA8EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FC483C9-5144-4075-BC17-81D3A25DA8EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FC483C9-5144-4075-BC17-81D3A25DA8EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FC483C9-5144-4075-BC17-81D3A25DA8EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF0F0F09-6135-4DEF-941E-5E14BA6236DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF0F0F09-6135-4DEF-941E-5E14BA6236DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF0F0F09-6135-4DEF-941E-5E14BA6236DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF0F0F09-6135-4DEF-941E-5E14BA6236DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5586470A-B3F7-4518-97C3-13B93FC9609D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5586470A-B3F7-4518-97C3-13B93FC9609D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5586470A-B3F7-4518-97C3-13B93FC9609D} = {EE1305DA-B4CD-4DC4-86E4-40339B9D5202}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BD0D7E80-0D0E-4E7F-9432-1089C1493F92}
+	EndGlobalSection
+EndGlobal

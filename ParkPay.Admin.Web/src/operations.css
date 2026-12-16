@@ -1,0 +1,132 @@
+aside{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;min-height:0;flex-shrink:0}
+.menus{overflow:auto;scrollbar-width:thin;padding:0 4px 18px}
+.menus a{padding:7px 12px;margin-bottom:2px}
+h4{margin:17px 12px 6px}
+.brand{padding:10px 12px;margin-bottom:0}
+.brand small{margin-left:auto}
+.identity{display:flex;align-items:center;gap:10px;border-top:1px solid #e6e6e6;padding:12px 10px 5px}
+.identity small,.empty svg{display:block}
+.identity b{border-radius:50%;background:#e8e8e8;color:#333}
+button,.btn,.line,.links,.shortcuts a,.search,.metric span{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.6;cursor:default}
+button:not(.btn,.icon,.text):hover{background:#343434}
+.icon,.text{background:none;color:#202020;padding:4px 6px}
+.icon:hover,.text:hover{background:#ededed}
+.line,.metric span{display:flex;justify-content:space-between}
+.line h1{margin:0}
+.line+p{margin:8px 0 22px}
+h2{margin:23px 0 12px}
+.filters{gap:8px;margin:18px 0}
+.filters select{min-width:110px;max-width:205px}
+.search{position:relative}
+.search svg{position:absolute;left:10px;color:#999}
+.search input{padding-left:32px;width:210px}
+.totals,.muted{color:#737373}
+.totals{margin:13px 0;font-size:12px}
+.totals strong{color:#171717}
+td.empty{padding:52px 0}
+.empty svg{width:28px;margin:0 auto 9px;color:#aaa}
+td:has(.text),th:last-child{position:sticky;right:0}
+td:has(.text){background:white}
+td,th{padding:12px 15px}
+.danger,.error,.red{color:#b42318}
+.error{padding:12px;background:#fff4f2;border-radius:6px}
+.notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#171717;color:white;z-index:22;padding:9px 18px;border-radius:8px}
+.status{background:#f3f3f3;color:#636363;border-radius:5px;padding:3px 7px;font-size:12px}
+.green{color:#11764b;background:#eaf9f0}
+.status.red{background:#fff1ed;color:#b42318}
+.amber{color:#9f5e09;background:#fff6de}
+.shade{position:fixed;inset:0;background:#0004;z-index:20}
+.drawer{height:100%;width:min(450px,100%);background:white;margin-left:auto;display:flex;flex-direction:column;padding:0 24px;box-shadow:-10px 0 40px #0001}
+.drawer>.line{border-bottom:1px solid #eee}
+.drawer h2{margin:20px 0}
+.drawer form{display:flex;flex-direction:column;align-items:stretch;flex:1;min-height:0;flex-wrap:nowrap}
+.fields{overflow:auto;flex:1;padding:10px 3px}
+.fields label{display:block;margin-top:16px}
+.fields input,.fields select{width:100%;margin-top:6px;height:36px}
+.fields :disabled{background:#f7f7f7;color:#777}
+.pair{display:grid;grid-template-columns:115px 1fr;padding:13px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+.links{margin-top:16px;flex-wrap:wrap}
+.links a,.empty a{color:#1560b2}
+.drawer footer{border-top:1px solid #eee;padding-top:14px}
+.overview{grid-template-columns:repeat(4,1fr)}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.shortcuts a{padding:15px;border:1px solid #eee;border-radius:8px;gap:12px}
+.shortcuts a:hover{background:#fafafa}
+.shortcuts svg:last-child{margin-left:auto;color:#8a8a8a}
+@media(max-width:850px){
+  header{display:flex;padding:0 12px}
+  svg{display:inline-block}
+  aside{position:fixed;left:0;width:220px;flex-wrap:nowrap;z-index:10;box-shadow:0 0 0 100vw #0004}
+  aside+main header button{position:fixed;left:226px;top:10px;z-index:11;background:white}
+  h4{display:block}
+  .overview,.shortcuts{grid-template-columns:repeat(2,1fr)}
+  .filters input,.filters select{max-width:100%}
+}
+.login{display:grid;place-items:center;min-height:100vh;background:#f7f7f7;width:100%;padding:20px}
+.login form{background:white;border-radius:14px;border:1px solid #e5e5e5;padding:34px;width:min(390px,100%);display:grid;gap:18px;box-shadow:0 12px 38px #00000007}
+.login .brand,.login h1{padding:0;margin:0}
+.login input,.login button{width:100%;height:40px;margin-top:7px}
+.login input:focus{outline:1px solid #171717}
+td a.text{padding:6px}
+.db-connection small{display:block;margin-top:10px}
+.db-connection code{display:block;overflow-wrap:anywhere;white-space:normal;background:#f6f7f8;border-radius:6px;padding:10px;margin:6px 0 10px;font-size:12px}
+.db-connection .status{margin-left:10px}
+.db-connection .btn{color:#171717}
+.db-connection textarea{display:block;width:100%;margin-top:6px;resize:vertical;border:1px solid #ddd;border-radius:6px;padding:10px;font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+/* 产品名称较长：主名称与“运营后台”上下两行显示 */
+aside .brand span{display:flex;flex-direction:column;line-height:1.3;font-size:15px;white-space:nowrap}
+aside .brand span small{margin-left:0;font-size:11px}
+/* 页面内切换时的读取进度条，替代整页刷新时的闪烁 */
+main{position:relative}
+.progress{position:sticky;top:0;height:2px;margin-bottom:-2px;z-index:5;overflow:hidden;background:#e8f3ff}
+.progress::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:#165dff;animation:progress 1s ease-in-out infinite}
+@keyframes progress{from{left:-35%}to{left:100%}}
+section[aria-busy=true]{opacity:.72;transition:opacity .15s}
+/* 修改密码表单 */
+form.password{display:grid;gap:14px;max-width:380px;margin-top:8px}
+form.password label{display:grid;gap:6px}
+form.password .status{justify-self:start}
+header a.text{margin-left:12px}
+/* 运营概览：区间统计与每日柱状图 */
+.metrics.period{grid-template-columns:repeat(3,1fr);margin:14px 0 16px}
+.metric small{display:block;color:#8a8a8a}
+.chart{position:relative;border:1px solid #e5e5e5;border-radius:9px;padding:26px 16px 8px;margin-bottom:16px}
+.chart svg{display:block;width:100%;height:160px}
+.chart rect{fill:#165dff;opacity:.85}
+.chart rect:hover{opacity:1}
+.chart .axis{position:absolute;top:6px;left:16px;font-size:12px;color:#8a8a8a}
+.chart .ticks{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:4px}
+.chart.empty{display:flex;align-items:center;justify-content:center;gap:8px;color:#8a8a8a;height:120px;padding:0}
+/* 停车场详情 */
+h1 small{font-size:14px;color:#8a8a8a;font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.status.gray{background:#f3f3f3;color:#636363}
+.checklist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.checklist li{display:flex;align-items:center;gap:8px}
+.checklist li.ok svg{color:#11764b}
+.checklist li.todo svg{color:#c2410c}
+.checklist li a{margin-left:auto}
+@media (max-width:850px){.metrics.period{grid-template-columns:1fr}}
+/* 商户、开票参数抽屉 */
+.params .param{margin-top:16px}
+.params .param>label{margin-top:0}
+.params .param-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.params .param-head .status{font-size:12px}
+.params small{display:block;color:#8a8a8a;margin-top:4px}
+.params .param-head small{display:inline;margin:0}
+.params input[type=file]{height:auto;padding:6px 0}
+.params .check{display:flex;align-items:center;gap:6px;margin-top:6px;color:#666;font-size:13px}
+.params .check input{width:auto;height:auto;margin:0}
+.params svg{vertical-align:-2px}
+.drawer.wide{width:min(520px,100%)}
+.params h3{font-size:14px;margin:22px 0 4px;color:#1d3b66}
+.params h3:first-child{margin-top:4px}
+.params select{width:100%;margin-top:6px;height:36px}
+.params .wallets .check{margin-top:8px}
+.params .check small{display:inline;margin:0 0 0 4px}
+.params .check small.warn{color:#9f5e09}
+.notice.inline{position:static;transform:none;margin-top:12px;display:flex;align-items:center;gap:8px;background:#fff6de;color:#9f5e09;z-index:auto}
+.params .cert{margin-top:6px;padding:8px 10px;background:#f6f8fb;border-radius:6px;font-size:13px;word-break:break-all}
+.params input[readonly]{background:#fafafa}
+.actions{display:flex;gap:8px;align-items:center}

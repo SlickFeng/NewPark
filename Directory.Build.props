@@ -1,0 +1,9 @@
+<Project>
+  <!-- 全部 C# 工程共用：生产环境固定 .NET Framework 4.5、C# 5。工程为 VS2017 经典格式。 -->
+  <PropertyGroup>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <LangVersion>5</LangVersion>
+    <ParkRoot>$(MSBuildThisFileDirectory)</ParkRoot>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

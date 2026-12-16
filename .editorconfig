@@ -1,0 +1,14 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+
+[*.{cs,csproj,props,targets,config,cshtml,sql}]
+indent_style = space
+indent_size = 4
+
+[*.{js,jsx,json,css,html,md}]
+indent_style = space
+indent_size = 2

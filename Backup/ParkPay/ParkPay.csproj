@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputPath>Site/bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <OutputPath Condition="'$(Configuration)'=='Release'">bin/Release/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Site/**"/>
+    <Reference Include="System.Web"/>
+    <Reference Include="System.Web.Extensions"/>
+    <Reference Include="System.Configuration"/>
+    <!-- 诺诺 SDK 原样引用，不反编译。 -->
+    <Reference Include="NuonuoSDK"><HintPath>$(ParkRoot)lib/NuonuoSDK.dll</HintPath><Private>true</Private></Reference>
+    <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.2.4"/>
+  </ItemGroup>
+</Project>

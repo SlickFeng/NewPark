@@ -1,0 +1,41 @@
+﻿@model ParkPay.LotSite
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停车缴费 · ParkPay</title><link rel="stylesheet" href="/Content/pay.css?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/pay.css")).Ticks">
+</head><body>
+<main data-view="query" data-card="@(Model==null||Model.CardEnabled||Model.MonthlyEnabled?1:0)" data-grace="@(Model==null?null:Model.GraceMinutes)" data-invoice="@(Model!=null&&Model.InvoiceEnabled?1:0)" data-ready="@(Model==null?0:1)" data-wallets="@ViewBag.Available" data-city="@(Model==null?"广州市":Model.City)">
+<header><b>P</b> 智慧停车 <small>本机预览</small></header>
+<div class="hero">
+<h1>@(Model==null?"广州 · 示例停车场":Model.City+" · "+Model.DisplayName)</h1><p>临时停车缴费 · 月卡续费</p>
+<svg viewBox="0 0 380 118" aria-hidden="true">
+<path fill="#c3deff" d="M0 95V47h35v18h12V33h18v-8h19v8h14v62H0M260 95V45h20V18h7v27h17v17h12V34h32v41h32v20"/>
+<path stroke="#80aeed" stroke-width="2" d="M0 95H380M24 105h89m137 0h46"/>
+<g transform="translate(46 32)"><path stroke="#2858a6" stroke-width="4" d="M17 25v38"/><rect width="34" height="34" rx="8" fill="#2369df"/><path fill="none" stroke="#fff" stroke-width="4" d="M13 27V9h6a6 6 0 010 12h-6"/></g>
+<ellipse cx="208" cy="95" rx="101" ry="7" fill="#87b5ee"/>
+<path fill="#fff" stroke="#3165ac" stroke-width="2" d="M113 84l4-23 25-8 29-29q8-6 62-3 12 0 42 32l25 9 7 22q0 6-9 6H120z"/>
+<path fill="#3061ab" d="M155 51l21-23h28v23zm55 0V28h20q8 0 31 23z"/>
+<path stroke="#9fc8fa" stroke-width="3" d="M207 55v29m10-23h12m-43 0h12"/>
+<path stroke="#ff9955" stroke-width="6" d="M118 66h12"/><path stroke="#70b9ff" stroke-width="6" d="M281 66h19"/>
+<g fill="#dae9ff" stroke="#173966" stroke-width="9"><circle cx="153" cy="85" r="13"/><circle cx="266" cy="85" r="13"/></g>
+</svg></div>
+<section id="query">
+<nav><button type="button">车牌查询</button><button type="button">卡号查询</button></nav>
+<form novalidate>
+<div id="plate-field"><label>车牌号码 <small class="hint">点击方框输入</small></label>
+<div id="plate" role="group" aria-label="车牌号码"></div>
+<div id="recent" hidden></div></div>
+<div id="card-field" hidden><label for="card">停车卡号 / 月卡卡号</label>
+<input id="card" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="请输入卡号"></div>
+<button class="primary" id="ask"><span>查询停车费</span></button>
+<p class="tip">月卡车辆输入车牌即可续费</p></form>
+</section>
+<section id="quote" hidden aria-live="polite"></section>
+<section id="done" hidden aria-live="polite"></section>
+@if(Model!=null&&Model.InvoiceEnabled){<p class="invoice">本场支持电子发票 · 开票方 @Model.SellerName</p>}
+<footer>@if(Model!=null&&!string.IsNullOrEmpty(Model.ServicePhone)){<text>客服电话 <a href="tel:@Model.ServicePhone">@Model.ServicePhone</a><br></text>}<span>本机预览 · 模拟支付，不连接支付渠道、不产生扣款</span>@if(ViewBag.Wallets!=null){<br><small class="dev">收款配置：@ViewBag.Wallets</small>}</footer>
+<div id="keyboard" hidden></div>
+<div id="sheet" hidden role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" hidden></div>
+<div id="cover" hidden><i class="spin"></i><span></span></div>
+</main><script src="/Content/pay.js?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/pay.js")).Ticks"></script></body></html>

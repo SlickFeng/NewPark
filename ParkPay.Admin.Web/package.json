@@ -1,0 +1,1 @@
+{"name":"parkpay-admin","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"react":"19.1.1","react-dom":"19.1.1","lucide-react":"0.545.0","@arco-design/web-react":"2.66.18"},"devDependencies":{"vite":"6.3.6"}}

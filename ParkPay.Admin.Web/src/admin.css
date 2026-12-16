@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+#root{display:flex;width:100%}body{margin:0;--primary-6:23,23,23;--primary-5:64,64,64;--primary-7:0,0,0;--border-radius-small:6px;color:#171717;font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+aside{background:#f7f7f7;width:240px;padding:10px 8px;min-height:100vh}
+.brand,aside a,header,form,footer{display:flex;align-items:center;gap:10px}
+.brand{padding:8px;font-size:17px;font-weight:650}
+b{display:grid;place-items:center;background:#171717;color:white;width:28px;height:28px;border-radius:7px}
+small,h4,p,header,footer,.metric span{color:#737373;font-size:12px;font-weight:400}
+h4{margin:24px 12px 8px}
+a{text-decoration:none;color:inherit}
+aside a{padding:9px 12px;border-radius:6px;margin-bottom:3px}
+aside a:hover,.btn:hover{background:#eee}
+.active{background:#e9e9e9;font-weight:600}
+svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+main{flex:1;min-width:0}
+header{border-bottom:1px solid #eee;height:54px;padding:0 28px}
+header strong{color:#171717}
+header span{margin-left:auto;background:#edf9f2;color:#147648;padding:2px 9px;border-radius:5px}
+section{max-width:1550px;margin:auto;padding:24px 30px}
+h1{font-size:22px;margin:0 0 18px}
+form{flex-wrap:wrap}
+select,button,input,.btn{border:1px solid #e5e5e5;background:white;color:inherit;font:inherit;height:32px;padding:5px 12px;border-radius:6px}
+select{min-width:165px}
+button{cursor:pointer;background:#171717;color:#fff;border:0;padding:0 18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 28px}
+.metric,.scroll{border:1px solid #e5e5e5;border-radius:9px;overflow:auto}
+.metric{padding:17px 20px}
+.metric strong{display:block;font-size:24px;font-weight:600;margin:5px 0}
+.metric:hover,.focus{border-color:#525252}
+h2{font-size:16px}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+th,td{padding:13px 18px}
+th{background:#f7f7f7;font-weight:500}
+td{border-top:1px solid #eee}
+td:last-child,th:last-child{text-align:right}
+tr:hover{background:#fafafa}
+td.empty{text-align:center;padding:45px;color:#737373}
+footer{justify-content:end;margin:15px 0}
+@media(max-width:850px){
+#root{display:block}aside{width:100%;min-height:0;display:flex;flex-wrap:wrap}
+.brand{width:100%}h4,header,svg{display:none}section{padding:16px}
+.metrics{gap:6px}.metric{padding:10px 7px}.metric strong{font-size:15px}
+}
+
